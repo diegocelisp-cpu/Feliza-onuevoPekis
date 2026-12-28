@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Año Nuevo</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1d0b3a 0%, #4b1d78 40%, #a2489f 72%, #f48fbf 100%) fixed;
+  }
+  #cielo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; font-family: 'Lora', Georgia, serif; }
+  [hidden] { display: none !important; }
+  #portada { text-align: center; color: #fff; }
+  h1 { font: 400 clamp(3rem, 13vw, 6rem)/1.15 'Great Vibes', cursive; margin: 0 0 32px; text-shadow: 0 2px 24px #ff6fb5; }
+  button { font: 600 1.05rem 'Lora', Georgia, serif; border: 0; border-radius: 999px; padding: 14px 34px; cursor: pointer; background: #ffe3f3; color: #4b1d78; box-shadow: 0 6px 30px #ff6fb5aa; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #carta { max-width: 640px; background: #fff6fb; color: #3b1c55; border-radius: 14px; padding: clamp(24px, 6vw, 48px); line-height: 1.8; box-shadow: 0 20px 60px #1d0b3a99; animation: abrir .9s ease both; transform-origin: top; }
+  #carta button { display: block; margin: 28px auto 0; }
+  .parte { animation: aparecer .8s ease both; }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+  #respuesta { width: 100%; max-width: 560px; box-sizing: border-box; background: #fff6fb; color: #3b1c55; border-radius: 14px; padding: clamp(24px, 6vw, 40px); text-align: center; }
+  h2 { font: 400 2.6rem 'Great Vibes', cursive; margin: 0; }
+  label { display: block; text-align: left; margin-bottom: 16px; }
+  input, textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; font: inherit; color: inherit; border: 1px solid #b57bff; border-radius: 8px; background: #fff; }
+  #releer { margin-top: 12px; }
+  #carta #seguir { display: block; }
+  #musica { position: fixed; right: 12px; bottom: 12px; padding: 8px 16px; font-size: .85rem; }
+  #cierre { position: fixed; inset: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 32px 24px 80px; box-sizing: border-box; background: #1d0b3a99; color: #fff; text-align: center; animation: aparecer 1.2s ease both; }
+  #cierre p { margin: auto 0 32px; max-width: 720px; font-size: clamp(1.15rem, 3.2vw, 1.7rem); line-height: 1.8; }
+  #cierre button { margin-bottom: auto; flex: none; }
+  @keyframes abrir { from { opacity: 0; transform: perspective(900px) rotateX(-70deg); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { #carta { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<main>
+  <section id="portada">
+    <h1>Feliz Año Nuevo</h1>
+    <button id="abrir" type="button">Abrir carta 💌</button>
+  </section>
+
+  <article id="carta" tabindex="-1" hidden>
+    <div class="parte">
+      <p>Antes de que termine este año, quiero darte las gracias...</p>
+      <p>No quería dejar que terminara este año sin dedicarte unas palabras, porque, entre tantas cosas que han pasado, hay algo que quizás no te he agradecido lo suficiente: gracias por seguir aquí.</p>
+      <p>Gracias por no haberte marchado a pesar de todas las dificultades que hemos tenido que atravesar, por seguir eligiéndome incluso cuando quizás no te he dado los motivos suficientes para hacerlo, por tu paciencia, por tu cariño y por ese amor que, a pesar de todo, todavía tienes para mí.</p>
+    </div>
+    <div class="parte" hidden>
+      <p>Sé que no todo ha sido fácil. Sé que hemos pasado por momentos que nos han puesto a prueba y también soy consciente de que muchas de esas dificultades han sido por mi culpa. No quiero justificar mis errores ni hacer como si no hubieran ocurrido. Al contrario, quiero reconocerlos, porque sé que hubo ocasiones en las que pude haberte lastimado, decepcionado o hecho sentir cosas que nunca mereciste. Y si algo quisiera poder demostrarte, es que todo lo que he aprendido de esos momentos no se quede solamente en palabras, sino que también se refleje en mis acciones.</p>
+    </div>
+    <div class="parte" hidden>
+      <p>A veces me pongo a pensar en todo lo que hemos vivido y no puedo evitar sentir una enorme gratitud por tenerte todavía en mi vida. Quizás no siempre he sabido cuidar de la mejor manera algo tan bonito como lo que tenemos, pero créeme que no hay día en que deje de valorar que sigas formando parte de mi mundo. Que después de tantas dificultades todavía exista amor entre nosotros es algo que no quiero dar por sentado jamás.</p>
+      <p>Ahora que un año está llegando a su final y otro está a punto de comenzar, no puedo evitar desear que estés en él. Quiero acompañarte en tus alegrías, apoyarte en tus días difíciles, celebrar tus logros, escucharte cuando necesites hablar y estar presente incluso en esos pequeños momentos que quizás para otros no significan demasiado, pero que para mí significan muchísimo cuando se trata de ti.</p>
+    </div>
+    <div class="parte" hidden>
+      <p>No sé qué nos tendrá preparado el futuro, ni puedo prometerte que todo será perfecto, pero sí quiero prometerte que mis intenciones contigo siguen siendo sinceras. Quiero seguir aprendiendo, creciendo y mejorando, no solamente por mí, sino también porque quiero ser alguien que te haga sentir amada, valorada, respetada y tranquila.</p>
+      <p>Si algo deseo para este nuevo año es poder seguir compartiendo contigo, seguir construyendo recuerdos y tener la oportunidad de demostrarte con hechos todo lo que significas para mí. Quiero estar para ti este año que comienza y, si la vida y tú me lo permiten, también en todos los que vengan después. No porque dé por sentado que estarás siempre, sino porque cada año a tu lado sería un regalo que agradecería de corazón.</p>
+    </div>
+    <div class="parte" hidden>
+      <p>Gracias por tu amor, por tu paciencia, por tu compañía y por no soltar mi mano incluso cuando el camino se ha vuelto complicado. Gracias por seguir encontrando motivos para amarme, incluso conociendo mis imperfecciones.</p>
+      <p>Y, sobre todo, gracias por ser tú. Por existir, por llegar a mi vida y por seguir siendo esa persona tan especial a la que amo con todo mi corazón.</p>
+      <p>No sé cuántos años nos quedan por compartir, pero sí sé que me gustaría vivir este que comienza contigo, y todos los demás que tú quieras permitirme.</p>
+      <p>Te amo, y si algo quiero llevar conmigo al nuevo año, es la fortuna de seguir teniéndote en mi vida. ❤️</p>
+    </div>
+    <button id="seguir" type="button">Seguir leyendo</button>
+  </article>
+
+  <section id="respuesta" hidden>
+    <h2>Ahora te toca a ti</h2>
+    <form id="formulario">
+      <label>Nombres<input name="Nombres" autocomplete="given-name" required></label>
+      <label>Apellido Paterno<input name="Apellido Paterno" required></label>
+      <label>Apellido Materno<input name="Apellido Materno" required></label>
+      <label>Tu recuerdo favorito de nosotros este año<textarea name="Recuerdo favorito" rows="4"></textarea></label>
+      <label>Lo que quieras decirme<textarea name="Mensaje" rows="5"></textarea></label>
+      <input type="hidden" name="_subject" value="Respuesta a tu carta de Año Nuevo">
+      <button type="submit">Enviar</button>
+      <p id="estado" role="status"></p>
+    </form>
+    <button id="ver-cierre" type="button">Ver el cierre ✨</button>
+    <button id="releer" type="button">Volver a leer la carta</button>
+  </section>
+
+  <section id="cierre" tabindex="-1" hidden>
+    <p>Y si pudiera pedirle algo a este nuevo año, no pediría que todo fuera perfecto, ni que el camino estuviera libre de dificultades. Solo pediría que me permita seguir coincidiendo contigo, seguir cuidando de este amor y tener la oportunidad de hacerte feliz. Porque, entre todas las cosas bonitas que la vida podría regalarme, una de las que más deseo es seguir teniéndote a mi lado. Hoy, mañana y todos los años que tu corazón me permita compartir contigo. ❤️</p>
+    <button id="volver" type="button">Volver a la carta</button>
+  </section>
+
+  <button id="musica" type="button" hidden>Pausar música</button>
+  <audio id="cancion" src="cancion.mp3" loop preload="auto"></audio>
+</main>
+
+<script>
+const c = document.getElementById('cielo');
+const x = c.getContext('2d');
+const colores = ['#ffb3d9', '#ff6fb5', '#d9a6ff', '#b57bff', '#ffe3f3'];
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w, h, estrellas = [], chispas = [], espera = 20;
+
+const azar = (a, b) => a + Math.random() * (b - a);
+
+function ajustar() {
+  const d = devicePixelRatio || 1;
+  w = innerWidth; h = innerHeight;
+  c.width = w * d; c.height = h * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+  estrellas = Array.from({ length: Math.round(w * h / 6000) }, () =>
+    ({ x: azar(0, w), y: azar(0, h * .75), r: azar(.4, 1.6), f: azar(0, 6.3) }));
+  if (quieto) dibujar(0);
+}
+
+function estallar(px, py) {
+  const color = colores[Math.floor(azar(0, colores.length))];
+  for (let i = 0; i < 70; i++) {
+    const a = azar(0, 6.283), v = azar(.4, 3.2);
+    chispas.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, color });
+  }
+}
+
+function dibujar(t) {
+  x.clearRect(0, 0, w, h);
+  x.fillStyle = '#fff';
+  for (const e of estrellas) {
+    x.globalAlpha = .55 + .4 * Math.sin(t / 700 + e.f);
+    x.beginPath(); x.arc(e.x, e.y, e.r, 0, 6.3); x.fill();
+  }
+  for (const p of chispas) {
+    p.x += p.vx; p.y += p.vy;
+    p.vx *= .97; p.vy = p.vy * .97 + .025;
+    p.vida -= .011;
+    x.globalAlpha = Math.max(p.vida, 0);
+    x.fillStyle = p.color;
+    x.beginPath(); x.arc(p.x, p.y, 2, 0, 6.3); x.fill();
+  }
+  chispas = chispas.filter(p => p.vida > 0);
+  x.globalAlpha = 1;
+}
+
+function animar(t) {
+  if (--espera <= 0) {
+    estallar(azar(w * .1, w * .9), azar(h * .1, h * .5));
+    espera = azar(45, 100);
+  }
+  dibujar(t);
+  requestAnimationFrame(animar);
+}
+
+// Escribe aquí tu correo (o el código que te entregue FormSubmit)
+const CORREO = 'TU_CORREO@ejemplo.com';
+
+const $ = id => document.getElementById(id);
+const partes = [...document.querySelectorAll('.parte')];
+let visible = 0;
+
+function pantalla(id) {
+  for (const p of ['portada', 'carta', 'respuesta', 'cierre']) $(p).hidden = p !== id;
+  scrollTo(0, 0);
+}
+function festejo() {
+  if (!quieto) [.2, .5, .8].forEach(p => estallar(w * p, h * .25));
+}
+function leer() {
+  visible = 0;
+  partes.forEach((p, i) => p.hidden = i > 0);
+  $('seguir').textContent = 'Seguir leyendo';
+  pantalla('carta');
+  festejo();
+}
+$('abrir').onclick = () => {
+  leer();
+  $('cancion').play().then(() => $('musica').hidden = false).catch(() => {});
+};
+$('seguir').onclick = () => {
+  if (visible === partes.length - 1) return pantalla('respuesta');
+  const p = partes[++visible];
+  p.hidden = false;
+  if (visible === partes.length - 1) $('seguir').textContent = 'Continuar';
+  p.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+};
+$('releer').onclick = leer;
+$('ver-cierre').onclick = () => { pantalla('cierre'); festejo(); };
+$('volver').onclick = () => {
+  visible = partes.length - 1;
+  partes.forEach(p => p.hidden = false);
+  $('seguir').textContent = 'Continuar';
+  pantalla('carta');
+};
+$('musica').onclick = () => {
+  const m = $('cancion');
+  if (m.paused) m.play(); else m.pause();
+  $('musica').textContent = m.paused ? 'Poner música' : 'Pausar música';
+};
+$('formulario').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, boton = f.querySelector('button');
+  boton.disabled = true;
+  $('estado').textContent = 'Enviando...';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + CORREO, {
+      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f)
+    });
+    const d = await r.json();
+    if (!r.ok || String(d.success) !== 'true') throw new Error();
+    f.reset();
+    $('estado').textContent = 'Enviado. Gracias por responder 💜';
+    festejo();
+  } catch {
+    $('estado').textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+  }
+  boton.disabled = false;
+};
+
+addEventListener('resize', ajustar);
+ajustar();
+if (!quieto) {
+  addEventListener('pointerdown', e => estallar(e.clientX, e.clientY));
+  requestAnimationFrame(animar);
+}
+</script>
+</body>
+</html>
